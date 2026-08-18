@@ -1,0 +1,28 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MCP Gateway",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/mcp/linear-v1": {
+      "get,post": {
+        "operationId": "linear-mcp-server",
+        "summary": "Linear MCP Proxy",
+        "x-zuplo-route": {
+          "corsPolicy": "none",
+          "handler": {
+            "module": "$import(@zuplo/runtime/mcp-gateway)",
+            "export": "McpProxyHandler",
+            "options": {
+              "rewritePattern": "https://mcp.linear.app/mcp"
+            }
+          },
+          "policies": {
+            "inbound": ["auth0-managed-oauth", "mcp-token-exchange-linear"]
+          }
+        }
+      }
+    }
+  }
+}

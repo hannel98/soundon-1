@@ -1,0 +1,46 @@
+{
+  "policies": [
+    {
+      "name": "rate-limit-inbound",
+      "policyType": "rate-limit-inbound",
+      "handler": {
+        "export": "RateLimitInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "rateLimitBy": "ip",
+          "requestsAllowed": 100,
+          "timeWindowMinutes": 1,
+          "mode": "strict"
+        }
+      }
+    },
+    {
+      "name": "auth0-managed-oauth",
+      "policyType": "mcp-auth0-oauth-inbound",
+      "handler": {
+        "module": "$import(@zuplo/runtime/mcp-gateway)",
+        "export": "McpAuth0OAuthInboundPolicy",
+        "options": {
+          "auth0Domain": "$env(AUTH0_DOMAIN)",
+          "clientId": "$env(AUTH0_CLIENT_ID)",
+          "clientSecret": "$env(AUTH0_CLIENT_SECRET)"
+        }
+      }
+    },
+    {
+      "name": "mcp-token-exchange-linear",
+      "policyType": "mcp-token-exchange-inbound",
+      "handler": {
+        "module": "$import(@zuplo/runtime/mcp-gateway)",
+        "export": "McpTokenExchangeInboundPolicy",
+        "options": {
+          "displayName": "Linear",
+          "protectedResourceMetadataUrl": "https://mcp.linear.app/.well-known/oauth-protected-resource",
+          "authMode": "user-oauth",
+          "scopes": [],
+          "clientRegistration": { "mode": "auto" }
+        }
+      }
+    }
+  ]
+}
